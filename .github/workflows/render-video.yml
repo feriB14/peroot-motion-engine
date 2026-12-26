@@ -8,10 +8,6 @@ on:
         required: true
         type: string
 
-  push:
-    branches:
-      - main
-
 permissions:
   contents: read
 
@@ -59,7 +55,7 @@ jobs:
         run: |
           mkdir -p out
           npx remotion render src/index.ts \
-            PERoot-Video \
+            PERoot-JSON-Project \
             out/peroot-demo.mp4
 
       - name: Prepare titled video artifact

@@ -106,7 +106,7 @@ export const generateScenes = (
       ...input,
       duration,
       camera: input.camera ?? "wide",
-      transition: input.transition ?? "cut",
+      transition: input.transition ?? "cut", // eslint-disable-line @remotion/non-pure-animation -- metadata adegan
       characters: validCharacters,
       objects: validObjects,
       startFrame: currentFrame,

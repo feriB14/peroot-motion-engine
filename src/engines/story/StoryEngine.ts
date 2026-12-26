@@ -168,7 +168,7 @@ export const createStory = (request: StoryRequest): StoryResult => {
           : index % 3 === 0
             ? "close-up"
             : "medium",
-      transition: index === 0 ? "fade" : "cut",
+      transition: index === 0 ? "fade" : "cut", // eslint-disable-line @remotion/non-pure-animation -- metadata adegan
       characters: [
         {
           characterId: visuals.characterId,
