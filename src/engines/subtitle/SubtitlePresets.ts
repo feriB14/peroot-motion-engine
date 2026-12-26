@@ -1,0 +1,70 @@
+import type { SubtitleStyle } from "./SubtitleTypes";
+
+export const SUBTITLE_PRESETS: Record<
+  string,
+  Partial<SubtitleStyle>
+> = {
+  documentary: {
+    fontSize: 30,
+    fontFamily: "Arial",
+    color: "#FFFFFF",
+    backgroundColor: "#000000",
+    backgroundOpacity: 0.72,
+    position: "bottom",
+    maxWidth: 1100,
+    padding: 18,
+    borderRadius: 8,
+    fontWeight: 500,
+    textAlign: "center",
+    lineHeight: 1.4,
+    highlightColor: "#FFD54F",
+  },
+
+  cinematic: {
+    fontSize: 34,
+    fontFamily: "Arial",
+    color: "#FFFFFF",
+    backgroundColor: "#000000",
+    backgroundOpacity: 0.65,
+    position: "bottom",
+    maxWidth: 1000,
+    padding: 20,
+    borderRadius: 4,
+    fontWeight: 600,
+    textAlign: "center",
+    lineHeight: 1.35,
+    highlightColor: "#00E5FF",
+  },
+
+  futuristic: {
+    fontSize: 30,
+    fontFamily: "Arial",
+    color: "#00E5FF",
+    backgroundColor: "#001A2C",
+    backgroundOpacity: 0.85,
+    position: "bottom",
+    maxWidth: 1100,
+    padding: 18,
+    borderRadius: 10,
+    fontWeight: 700,
+    textAlign: "center",
+    lineHeight: 1.4,
+    highlightColor: "#FFFFFF",
+  },
+
+  minimal: {
+    fontSize: 26,
+    fontFamily: "Arial",
+    color: "#FFFFFF",
+    backgroundColor: "#000000",
+    backgroundOpacity: 0.5,
+    position: "bottom",
+    maxWidth: 1000,
+    padding: 12,
+    borderRadius: 4,
+    fontWeight: 400,
+    textAlign: "center",
+    lineHeight: 1.4,
+    highlightColor: "#FFFFFF",
+  },
+};
