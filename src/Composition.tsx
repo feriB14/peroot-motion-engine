@@ -333,7 +333,7 @@ function WorkAnxiety2026() {
       </AbsoluteFill>
 
       <Audio src={staticFile("peroot-demo-music.wav")} volume={0.25} loop />
-      <Audio src={staticFile("peroot-demo-narration.mp3")} volume={1} />
+      <Audio src={staticFile("peroot-demo-narration.wav")} volume={1} />
     </AbsoluteFill>
   );
 }
