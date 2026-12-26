@@ -46,7 +46,6 @@ jobs:
             PERoot-Video \
             out/peroot-demo.mp4
 
-      - name: Upload MP4
       - name: Prepare titled video artifact
         run: node tools/name-rendered-video.mjs
       - name: Upload MP4
