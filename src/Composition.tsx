@@ -1,4 +1,5 @@
 import React from "react";
+import { NARRATION_DURATION, narrationSegments } from "./narration-timing";
 import {
   AbsoluteFill,
   Audio,
@@ -9,8 +10,8 @@ import {
   Easing,
 } from "remotion";
 
-const W = 1280;
-const H = 720;
+const W = 1080;
+const H = 1920;
 const D = 150;
 
 const scenes = [
@@ -188,6 +189,7 @@ function SceneVisual({ scene, frame }: { scene: number; frame: number }) {
           opacity=".3"
         />
       ))}
+      <g transform="translate(28 600) scale(0.8)">
       {scene === 0 && <>
         <Worker frame={frame} />
         <Clock frame={frame} />
@@ -226,14 +228,21 @@ function SceneVisual({ scene, frame }: { scene: number; frame: number }) {
           <path d="M-55 0 L-15 40 L65 -50" stroke="#62E6B1" strokeWidth="15" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         </g>
       </>}
+      </g>
     </svg>
   );
 }
 
+
+const FPS = 30;
+const TOTAL_FRAMES = Math.ceil(NARRATION_DURATION * FPS) + 45;
+const SCENE_FRAMES = TOTAL_FRAMES / scenes.length;
+
 function WorkAnxiety2026() {
   const frame = useCurrentFrame();
-  const scene = Math.min(5, Math.floor(frame / D));
-  const localFrame = frame % D;
+  const seconds = frame / FPS;
+  const scene = Math.min(5, Math.floor(frame / SCENE_FRAMES));
+  const localFrame = frame % SCENE_FRAMES;
   const data = scenes[scene];
 
   const enter = interpolate(localFrame, [0, 22], [0, 1], {
@@ -242,96 +251,103 @@ function WorkAnxiety2026() {
     easing: Easing.out(Easing.cubic),
   });
 
-  const subtitle = [
-    "Tahun ketika perusahaan ingin karyawan bekerja seperti robot.",
-    "Pagi mengejar target. Siang rapat. Malam revisi.",
-    "Harga naik. Biaya hidup naik. Yang tidak naik cuma gaji.",
-    "Sebelum AI menggantikan kita, kita sudah lebih dulu kelelahan.",
-    "Besok tetap masuk. Cicilan tidak menerima alasan burnout.",
-    "Semoga target hidup kita juga ikut tercapai."
-  ][scene];
+  const activeSubtitle = narrationSegments.find(
+    item => seconds >= item.start && seconds <= item.end
+  );
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "#071323", overflow: "hidden" }}>
+    <AbsoluteFill style={{
+      backgroundColor: "#071323",
+      overflow: "hidden",
+      fontFamily: "Arial, sans-serif"
+    }}>
       <AbsoluteFill>
         <SceneVisual scene={scene} frame={frame} />
       </AbsoluteFill>
 
       <AbsoluteFill style={{
-        padding: "55px 70px",
+        padding: "75px 65px",
         justifyContent: "space-between",
-        background: "linear-gradient(180deg, rgba(3,10,22,.7), transparent 35%, transparent 65%, rgba(3,10,22,.85))"
+        background: "linear-gradient(180deg, rgba(3,10,22,.72), transparent 28%, transparent 72%, rgba(3,10,22,.9))"
       }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <Text size={18} color="#8BDFFF">PERoot MOTION ENGINE</Text>
-          <Text size={16} color="#A7BCD0">WORK LIFE • 2026</Text>
+        <div style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center"
+        }}>
+          <Text size={22} color="#8BDFFF">PERoot MOTION ENGINE</Text>
+          <Text size={19} color="#A7BCD0">WORK LIFE • 2026</Text>
         </div>
 
         <div style={{
           transform: `translateY(${(1 - enter) * 35}px)`,
           opacity: enter,
-          maxWidth: 950,
+          marginTop: 170
         }}>
           <div style={{
-            fontSize: 48,
+            fontSize: 58,
+            lineHeight: 1.2,
             fontWeight: 900,
             color: data.accent,
-            fontFamily: "Arial, sans-serif",
-            textShadow: `0 0 25px ${data.accent}66`,
-          }}>{data.title}</div>
-          <div style={{
-            marginTop: 16,
-            fontSize: 25,
-            color: "white",
-            fontFamily: "Arial, sans-serif",
-          }}>{data.subtitle}</div>
+            textShadow: `0 0 25px ${data.accent}66`
+          }}>
+            {data.title}
+          </div>
         </div>
 
-        <div>
+        <div style={{ marginBottom: 100 }}>
           <div style={{
-            backgroundColor: "rgba(3,12,27,.85)",
-            borderLeft: `5px solid ${data.accent}`,
-            padding: "16px 24px",
-            borderRadius: 8,
-            fontSize: 25,
+            minHeight: 150,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: "rgba(3,12,27,.92)",
+            borderLeft: `7px solid ${data.accent}`,
+            padding: "28px 30px",
+            borderRadius: 12,
+            fontSize: 34,
+            lineHeight: 1.4,
             color: "white",
             fontWeight: 700,
-            fontFamily: "Arial, sans-serif",
             textAlign: "center",
-          }}>{subtitle}</div>
+            opacity: activeSubtitle ? 1 : 0
+          }}>
+            {activeSubtitle?.text ?? ""}
+          </div>
+
           <div style={{
-            marginTop: 18,
-            height: 5,
+            marginTop: 25,
+            height: 7,
             backgroundColor: "#23364C",
             borderRadius: 5,
+            overflow: "hidden"
           }}>
             <div style={{
-              width: `${(frame / 899) * 100}%`,
+              width: `${Math.min(100, frame / TOTAL_FRAMES * 100)}%`,
               height: "100%",
               backgroundColor: data.accent,
-              borderRadius: 5,
+              borderRadius: 5
             }} />
           </div>
         </div>
       </AbsoluteFill>
 
-      <Audio src={staticFile("peroot-demo-music.wav")} volume={0.35} />
+      <Audio src={staticFile("peroot-demo-music.wav")} volume={0.25} loop />
       <Audio src={staticFile("peroot-demo-narration.mp3")} volume={1} />
     </AbsoluteFill>
   );
 }
 
 export const RemotionRoot = () => (
-  <>
-    <Composition
-      id="PERoot-Video"
-      component={WorkAnxiety2026}
-      durationInFrames={900}
-      fps={30}
-      width={1280}
-      height={720}
-    />
-  </>
+  <Composition
+    id="PERoot-Video"
+    component={WorkAnxiety2026}
+    durationInFrames={TOTAL_FRAMES}
+    fps={FPS}
+    width={1080}
+    height={1920}
+  />
 );
 
 export default RemotionRoot;
+
