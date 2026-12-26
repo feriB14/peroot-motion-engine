@@ -2,6 +2,9 @@ name: PERoot Motion Engine - Render Video
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -22,33 +25,40 @@ jobs:
           cache: npm
 
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+        run: npm ci
 
-      - name: Set composition
-        id: composition
+      - name: Generate demo music
+        run: node tools/generate-demo-audio.mjs
+
+      - name: Install Indonesian narration engine
         run: |
-          echo "id=PERoot-SVG-Test" >> "$GITHUB_OUTPUT"
-          echo "Composition: PERoot-SVG-Test"
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng
+          mkdir -p public
+          if espeak-ng --voices=id | grep -q 'id'; then
+            VOICE=id
+          else
+            VOICE=en
+          fi
+          echo "Narration voice: $VOICE"
+          espeak-ng -v "$VOICE" -s 145 -p 45 \
+            -w public/peroot-demo-narration.wav \
+            "Kenalkan PERoot Motion Engine. Mesin grafis gerak untuk mengubah ide menjadi video. Dibangun menggunakan React, Remotion, dan TypeScript. Dari ide sederhana menjadi karya visual."
 
       - name: Prepare Remotion browser
         run: npx remotion browser ensure
 
-      - name: Render MP4
+      - name: Render complete video
         run: |
           mkdir -p out
           npx remotion render src/index.ts \
-            "${{ steps.composition.outputs.id }}" \
-            out/peroot-test.mp4
+            PERoot-Video \
+            out/peroot-demo.mp4
 
-      - name: Upload video
+      - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
-          name: PERoot-Test-Video
-          path: out/peroot-test.mp4
+          name: PERoot-Full-Demo-Video
+          path: out/peroot-demo.mp4
           if-no-files-found: error
           retention-days: 7
