@@ -29,18 +29,11 @@ jobs:
             npm install
           fi
 
-      - name: Detect composition
+      - name: Set composition
         id: composition
         run: |
-          COMPOSITIONS="$(npx remotion compositions src/index.ts --quiet)"
-          COMPOSITION_ID="$(printf '%s\\n' "$COMPOSITIONS" | awk '{print $1}')"
-          if [ -z "$COMPOSITION_ID" ]; then
-            echo "Composition tidak ditemukan."
-            npx remotion compositions src/index.ts
-            exit 1
-          fi
-          echo "id=$COMPOSITION_ID" >> "$GITHUB_OUTPUT"
-          echo "Composition: $COMPOSITION_ID"
+          echo "id=PERoot-SVG-Test" >> "$GITHUB_OUTPUT"
+          echo "Composition: PERoot-SVG-Test"
 
       - name: Prepare Remotion browser
         run: npx remotion browser ensure
