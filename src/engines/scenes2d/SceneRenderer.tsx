@@ -106,15 +106,19 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({
                 : undefined;
 
             return (
-              <AssetRenderer
+              <g
                 key={`${object.assetId}-${index}`}
-                assetId={object.assetId}
-                x={object.x}
-                y={object.y}
-                width={assetWidth ?? undefined}
-                height={assetWidth ? height : undefined}
-                opacity={1}
-              />
+                transform={`translate(${object.x} ${object.y}) scale(${object.scale ?? 1})`}
+              >
+                <AssetRenderer
+                  assetId={object.assetId}
+                  x={0}
+                  y={0}
+                  width={assetWidth ?? undefined}
+                  height={assetWidth ? height : undefined}
+                  opacity={1}
+                />
+              </g>
             );
           })}
 
