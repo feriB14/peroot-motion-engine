@@ -1,3 +1,4 @@
+import { CinematicFX } from "./CinematicFX";
 import React from "react";
 import { OfficeScene } from "../assets2d/OfficeScene";
 import { AssetRenderer } from "../assets2d/AssetRenderer";
@@ -143,7 +144,7 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({
                 key={`${item.characterId}-${index}`}
                 transform={`translate(${item.x + movement} ${item.y - bounce}) scale(${scale})`}
               >
-                <g transform={`translate(0, ${Math.sin(localFrame / 5) * (scene.characters?.some(c => c.pose === "run") ? 10 : scene.characters?.some(c => c.pose === "walk") ? 6 : 2)})`}><CharacterMotion frame={localFrame} pose={scene.resolved.characters?.[0]?.pose ?? "stand"}><CharacterRenderer
+                <g transform={`translate(0, ${Math.sin(localFrame / 5) * (scene.characters?.some(c => c.pose === "run") ? 10 : scene.characters?.some(c => c.pose === "walk") ? 6 : 2)})`}><CharacterMotion frame={localFrame} pose={item.pose ?? "idle"}><CharacterRenderer
                   character={character}
                   expression={item.expression ?? "neutral"}
                   pose={item.pose ?? "idle"}
@@ -195,6 +196,8 @@ export const SceneRenderer: React.FC<SceneRendererProps> = ({
         narration={scene.narration ?? ""}
         frame={localFrame}
       />
+
+      <CinematicFX frame={frame} fps={fps} width={width} height={height} />
 </svg>
   );
 };
