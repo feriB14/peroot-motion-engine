@@ -47,9 +47,12 @@ jobs:
             out/peroot-demo.mp4
 
       - name: Upload MP4
+      - name: Prepare titled video artifact
+        run: node tools/name-rendered-video.mjs
+      - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
-          name: PERoot-Full-Demo-Video
-          path: out/peroot-demo.mp4
+          name: ${{ env.ARTIFACT_NAME }}
+          path: ${{ env.VIDEO_FILE }}
           if-no-files-found: error
           retention-days: 7

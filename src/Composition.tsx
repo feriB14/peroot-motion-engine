@@ -1,3 +1,5 @@
+import { withWatermark } from "./engines/branding/Watermark";
+import { ProjectComposition } from "./ProjectComposition";
 import React from "react";
 import { NARRATION_DURATION, narrationSegments } from "./narration-timing";
 import {
@@ -12,8 +14,6 @@ import {
 
 const W = 1080;
 const H = 1920;
-const D = 150;
-
 const scenes = [
   {
     title: "SELAMAT DATANG DI 2026",
@@ -339,14 +339,17 @@ function WorkAnxiety2026() {
 }
 
 export const RemotionRoot = () => (
-  <Composition
-    id="PERoot-Video"
-    component={WorkAnxiety2026}
-    durationInFrames={TOTAL_FRAMES}
-    fps={FPS}
-    width={1080}
-    height={1920}
-  />
+  <>
+    <Composition
+      id="PERoot-Video"
+      component={withWatermark(WorkAnxiety2026)}
+      durationInFrames={TOTAL_FRAMES}
+      fps={FPS}
+      width={1080}
+      height={1920}
+    />
+    <ProjectComposition />
+  </>
 );
 
 export default RemotionRoot;
