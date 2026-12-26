@@ -216,7 +216,7 @@ const demoProject: VideoProject = {
     segments: [
       {
         id: "demo-narration",
-        src: staticFile("peroot-demo-narration.wav"),
+        src: staticFile("peroot-demo-narration.mp3"),
         text: "Kenalkan PERoot Motion Engine. Mesin grafis gerak untuk mengubah ide menjadi video. Dibangun menggunakan React, Remotion, dan TypeScript. Dari ide sederhana menjadi karya visual.",
         startFrame: 0,
         durationFrames: 450,
