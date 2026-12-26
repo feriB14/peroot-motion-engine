@@ -2,6 +2,15 @@ import type { AssetDefinition } from "./AssetTypes";
 
 export const ASSET_CATALOG: AssetDefinition[] = [
   {
+    id: "office",
+    name: "Kantor",
+    category: "background",
+    kind: "office",
+    tags: ["kantor", "kerja", "pekerjaan", "pegawai"],
+    width: 1280,
+    height: 1920,
+  },
+  {
     id: "village",
     name: "Suasana Desa",
     category: "background",
