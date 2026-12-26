@@ -7,6 +7,7 @@ export type AssetCategory =
   | "prop";
 
 export type AssetKind =
+  | "office"
   | "village"
   | "school"
   | "house"
