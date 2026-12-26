@@ -124,7 +124,7 @@ const ProjectCompositionView: React.FC = () => {
       />
 
       <Audio
-        src={staticFile("peroot-demo-narration.mp3")}
+        src={staticFile("peroot-demo-narration.wav")}
         volume={1}
       />
 
