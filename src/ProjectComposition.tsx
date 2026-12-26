@@ -26,6 +26,48 @@ const result = buildVideoProject({
   format: activeProject.format || "portrait",
 });
 
+if (!result.success || !result.project) {
+  const details = result.errors.length
+    ? result.errors.join("\\n- ")
+    : "Pipeline tidak menghasilkan proyek.";
+
+  console.error("[PERoot BUILD FAILED]", details);
+  throw new Error(
+    `[PERoot BUILD FAILED]\\n- ${details}`
+  );
+}
+
+if (!result.success || !result.project) {
+  throw new Error(
+    `PERoot gagal membangun proyek: ${result.errors.join(" | ") || "proyek tidak terbentuk"}`
+  );
+}
+
+if (!Number.isFinite(NARRATION_DURATION) || NARRATION_DURATION <= 0) {
+  throw new Error("Durasi narasi tidak valid atau kosong.");
+}
+
+if (!narrationSegments.length) {
+  throw new Error("Timestamp subtitle kosong. Proses render dihentikan.");
+}
+
+for (let index = 0; index < narrationSegments.length; index += 1) {
+  const segment = narrationSegments[index];
+  if (
+    !segment.text?.trim() ||
+    !Number.isFinite(segment.start) ||
+    !Number.isFinite(segment.end) ||
+    segment.start < 0 ||
+    segment.end <= segment.start ||
+    segment.end > NARRATION_DURATION + 2
+  ) {
+    throw new Error(`Timestamp subtitle tidak valid pada segmen ${index + 1}.`);
+  }
+  if (index > 0 && segment.start < narrationSegments[index - 1].start) {
+    throw new Error("Urutan timestamp subtitle tidak kronologis.");
+  }
+}
+
 const project = result.project;
 
 const SubtitleOverlay: React.FC = () => {
@@ -71,24 +113,6 @@ const SubtitleOverlay: React.FC = () => {
 };
 
 const ProjectCompositionView: React.FC = () => {
-  if (!project) {
-    return (
-      <AbsoluteFill
-        style={{
-          backgroundColor: "#101827",
-          color: "white",
-          justifyContent: "center",
-          alignItems: "center",
-          padding: 70,
-          fontSize: 32,
-          textAlign: "center",
-        }}
-      >
-        {`Gagal membuat proyek: ${result.errors.join(" ")}`}
-      </AbsoluteFill>
-    );
-  }
-
   return (
     <AbsoluteFill style={{ backgroundColor: "#101827" }}>
       <ProjectVideo project={project} />
@@ -110,7 +134,7 @@ const ProjectCompositionView: React.FC = () => {
 };
 
 const TOTAL_FRAMES = Math.max(
-  project?.totalFrames || 0,
+  project.totalFrames,
   Math.ceil(NARRATION_DURATION * FPS) + 30
 );
 
