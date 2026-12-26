@@ -1,4 +1,3 @@
-import { generateScenes } from "../scenes2d/SceneGenerator";
 import type { SceneInput } from "../scenes2d/SceneTypes";
 import type { StoryRequest, StoryResult } from "./StoryTypes";
 import { buildStoryboard } from "./StoryboardEngine";
@@ -188,26 +187,17 @@ export const createStory = (request: StoryRequest): StoryResult => {
     };
   });
 
-  const generated = generateScenes(buildStoryboard(scenes), {
-    fps: request.fps ?? 30,
-    strict: true,
-  });
-
-  errors.push(...generated.errors);
-  warnings.push(...generated.warnings);
-
-  if (generated.scenes.length !== scenes.length) {
-    warnings.push(
-      "Sebagian adegan tidak dapat diproses. Periksa katalog karakter dan aset."
-    );
-  }
+  const storyboard = buildStoryboard(scenes);
 
   return {
     title,
     theme,
     narration,
-    scenes,
-    totalDuration: generated.totalDuration,
+    scenes: storyboard,
+    totalDuration: storyboard.reduce(
+      (total, scene) => total + scene.duration,
+      0
+    ),
     errors,
     warnings,
   };
