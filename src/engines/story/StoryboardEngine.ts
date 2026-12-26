@@ -1,13 +1,10 @@
 import type { SceneInput } from "../scenes2d/SceneTypes";
 
-type Camera = NonNullable<SceneInput["camera"]>;
-type Transition = NonNullable<SceneInput["transition"]>;
-
 const classifyScene = (text: string) => {
   const value = text.toLowerCase();
 
   if (/marah|konflik|bertengkar|dimarahi|tekanan|dimaki|deadline/.test(value))
-    return { shot: "close-up", movement: "impact" };
+    return { shot: "close-up", movement: "zoom" };
 
   if (/berjalan|perjalanan|pergi|pulang|menuju|berlari/.test(value))
     return { shot: "wide", movement: "slide" };
@@ -22,7 +19,7 @@ const classifyScene = (text: string) => {
     return { shot: "close-up", movement: "fade" };
 
   if (/senang|bahagia|berhasil|tertawa|gembira/.test(value))
-    return { shot: "medium", movement: "impact" };
+    return { shot: "medium", movement: "zoom" };
 
   return { shot: "wide", movement: "fade" };
 };
@@ -128,23 +125,19 @@ export const buildStoryboard = (scenes: SceneInput[]): SceneInput[] => {
     const profile = classifyScene(scene.narration);
     const value = scene.narration.toLowerCase();
 
-    const cameraType = (
+    const cameraType: NonNullable<SceneInput["camera"]> =
       profile.shot === "close-up"
         ? "close-up"
         : profile.shot === "wide"
           ? "wide"
-          : index % 2 === 0
-            ? "slow-zoom"
-            : "pan-left"
-    ) as Camera;
+          : "medium";
 
-    const transitionType = (
-      profile.movement === "impact"
-        ? "flash"
+    const transitionType: NonNullable<SceneInput["transition"]> =
+      profile.movement === "zoom"
+        ? "zoom"
         : profile.movement === "slide"
           ? "slide"
-          : "fade"
-    ) as Transition;
+          : "fade";
 
     const characters = (scene.characters ?? []).map((character) => {
       let expression = character.expression;
@@ -157,7 +150,7 @@ export const buildStoryboard = (scenes: SceneInput[]): SceneInput[] => {
       else if (/senang|bahagia|berhasil|tertawa/.test(value))
         expression = "happy" as typeof expression;
       else if (/bingung|heran|merenung|memikirkan/.test(value))
-        expression = "thinking" as typeof expression;
+        expression = "surprised" as typeof expression;
       else if (/takut|khawatir|cemas|panik/.test(value))
         expression = "scared" as typeof expression;
 
@@ -166,7 +159,7 @@ export const buildStoryboard = (scenes: SceneInput[]): SceneInput[] => {
       else if (/berjalan|pergi|pulang|melangkah/.test(value))
         pose = "walk" as typeof pose;
       else if (/mengetik|bekerja|menulis/.test(value))
-        pose = "work" as typeof pose;
+        pose = "sit" as typeof pose;
       else if (/duduk|bersandar/.test(value))
         pose = "sit" as typeof pose;
 
