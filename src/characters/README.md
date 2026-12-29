@@ -1,5 +1,11 @@
 # PERoot Character System
 
+## Video format and duration
+- Target duration: 30–60 seconds per video; default editorial target is 45 seconds.
+- Vertical format: 1080×1920, 30 FPS (9:16).
+- No TTS narration in this new format; use scene-matched sound effects and handwritten captions.
+- Do not render until the user explicitly approves the finished storyboard and implementation.
+
 ## Canonical identity
 - Messy black hair; same head silhouette and facial proportions in every scene.
 - Navy hoodie over a black shirt.
