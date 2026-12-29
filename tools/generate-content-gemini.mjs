@@ -46,30 +46,63 @@ TARGET:
 Buat judul yang kuat dan sesuai tema.
 `;
 
-const response = await fetch(
-  `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-  {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "x-goog-api-key": key
-    },
-    body: JSON.stringify({
-      contents: [{ parts: [{ text: prompt }] }],
-      generationConfig: {
-        responseMimeType: "application/json",
-        responseJsonSchema: schema,
-        temperature: 0.85,
-        maxOutputTokens: 7000
-      }
-    })
+const requestBody = {
+  contents: [{ parts: [{ text: prompt }] }],
+  generationConfig: {
+    responseMimeType: "application/json",
+    responseJsonSchema: schema,
+    temperature: 0.85,
+    maxOutputTokens: 7000
   }
-);
+};
 
-const raw = await response.text();
+const modelCandidates = [...new Set([model, "gemini-3.5-flash-lite"])];
+let response;
+let raw = "";
+let lastFailure = "";
 
-if (!response.ok) {
-  throw new Error(`Gemini HTTP ${response.status}: ${raw.slice(0, 1000)}`);
+for (const candidateModel of modelCandidates) {
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    try {
+      response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${candidateModel}:generateContent`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": key
+          },
+          body: JSON.stringify(requestBody),
+          signal: AbortSignal.timeout(120000)
+        }
+      );
+      raw = await response.text();
+
+      if (response.ok) {
+        console.log(`Gemini berhasil menggunakan model: ${candidateModel}`);
+        break;
+      }
+
+      lastFailure = `Gemini ${candidateModel} HTTP ${response.status}: ${raw.slice(0, 500)}`;
+      const retryable = [429, 500, 502, 503, 504].includes(response.status);
+      if (!retryable) break;
+    } catch (error) {
+      lastFailure = error instanceof Error ? error.message : String(error);
+    }
+
+    if (attempt < 3) {
+      const delay = 1500 * attempt;
+      console.warn(`Gemini ${candidateModel} percobaan ${attempt}/3 gagal; retry ${delay}ms.`);
+      await new Promise((resolve) => setTimeout(resolve, delay));
+    }
+  }
+
+  if (response?.ok) break;
+  console.warn(`Gemini model ${candidateModel} gagal; mencoba fallback berikutnya.`);
+}
+
+if (!response?.ok) {
+  throw new Error(lastFailure || "Semua model Gemini gagal menghasilkan naskah.");
 }
 
 const result = JSON.parse(raw);
