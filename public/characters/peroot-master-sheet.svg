@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1200" viewBox="0 0 1800 1200">
+<defs><style>
+.title{font:700 34px Arial;fill:#202A38}.label{font:600 22px Arial;fill:#536273}.panel{fill:#F7F5F0;stroke:#D9D5CC;stroke-width:2}
+</style></defs>
+<rect width="1800" height="1200" fill="#EEECE6"/>
+<text x="70" y="65" class="title">PERoot — MASTER CHARACTER SHEET v1</text>
+<text x="70" y="102" class="label">Canonical identity • same face, hair, navy hoodie, black shirt, dark jeans, black sneakers, black watch</text>
+<g id="identity">
+<rect x="50" y="140" width="500" height="980" rx="24" class="panel"/>
+<text x="85" y="190" class="title">IDENTITY / FRONT</text>
+<!-- head -->
+<path d="M205 390 Q175 305 225 250 Q270 185 350 220 Q430 190 470 265 Q500 335 455 405 L435 470 L235 470Z" fill="#171B25" stroke="#10141D" stroke-width="10"/>
+<path d="M225 345 Q195 290 235 245 L270 280 Q270 220 320 205 L335 270 Q380 215 420 245 L400 290 Q470 270 480 335 L440 380 Q370 350 330 375 Q270 360 225 390Z" fill="#252B38" stroke="#111722" stroke-width="8"/>
+<path d="M235 365 Q225 420 250 475 Q285 525 345 525 Q415 520 440 465 L455 365 Q400 335 350 360 Q285 345 235 365Z" fill="#E5B391" stroke="#8D604E" stroke-width="7"/>
+<path d="M265 420 Q290 405 315 420 M375 420 Q400 405 425 420" fill="none" stroke="#292A31" stroke-width="8" stroke-linecap="round"/><path d="M320 480 Q345 490 370 480" fill="none" stroke="#8F514B" stroke-width="7" stroke-linecap="round"/>
+<path d="M305 520 L305 565 L385 565 L385 520" fill="#E5B391" stroke="#8D604E" stroke-width="6"/>
+<path d="M175 580 Q235 545 300 560 L345 610 L390 560 Q465 545 515 585 L545 850 Q440 895 345 885 Q250 895 145 850Z" fill="#203D60" stroke="#101E31" stroke-width="12"/>
+<path d="M300 560 L345 610 L390 560 L415 590 L375 680 L345 645 L315 680 L275 590Z" fill="#101720" stroke="#0C1725" stroke-width="6"/>
+<path d="M185 600 L120 770 L140 825 M505 600 L570 770 L550 825" fill="none" stroke="#203D60" stroke-width="48" stroke-linecap="round"/>
+<path d="M140 825 L130 870 M550 825 L560 870" stroke="#E5B391" stroke-width="30" stroke-linecap="round"/>
+<path d="M230 870 L460 870 L450 1040 L400 1040 L345 920 L290 1040 L240 1040Z" fill="#202B3A" stroke="#111A27" stroke-width="10"/>
+<path d="M235 1025 L295 1025 L295 1070 L220 1070 Q200 1055 235 1025 M395 1025 L455 1025 L475 1070 L395 1070Z" fill="#151B25" stroke="#090E16" stroke-width="8"/>
+<path d="M225 1055 L285 1055 M405 1055 L465 1055" stroke="#D6DCE3" stroke-width="6"/>
+<rect x="120" y="842" width="26" height="36" rx="6" fill="#10151D"/><rect x="124" y="847" width="18" height="25" rx="4" fill="#52677D"/>
+<text x="90" y="1110" class="label">Front reference • proportions and outfit locked</text>
+</g>
+<g transform="translate(600 140)">
+<rect width="550" height="460" rx="24" class="panel"/><text x="35" y="55" class="title">POSE FAMILY</text>
+<g transform="translate(0 55) scale(.52)">
+<text x="20" y="40" class="label">STANDING</text>
+<use href="#dummy"/>
+</g>
+<text x="35" y="435" class="label">Standing • sitting • walking • leaning • waving are pose states of one rig.</text>
+</g>
+<g transform="translate(1180 140)">
+<rect width="570" height="460" rx="24" class="panel"/><text x="35" y="55" class="title">FACE EXPRESSIONS</text>
+<g fill="#E5B391" stroke="#8D604E" stroke-width="4">
+<circle cx="115" cy="170" r="55"/><circle cx="285" cy="170" r="55"/><circle cx="455" cy="170" r="55"/>
+<circle cx="115" cy="325" r="55"/><circle cx="285" cy="325" r="55"/><circle cx="455" cy="325" r="55"/>
+</g>
+<g stroke="#292A31" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M85 160h20m40 0h20m-60 40q20 10 40 0 M255 160q15-15 30 0m40 0q15-15 30 0m-65 40q25 25 50 0 M425 165q15 15 30 0m40 0q15 15 30 0m-65 40q25-20 50 0"/>
+<path d="M85 315h20m40 0h20m-60 25q20-15 40 0 M255 315h20m40 0h20m-60 35q25-10 50 0 M425 315q15-15 30 0m40 0q15-15 30 0m-65 30q25 20 50 0"/>
+</g>
+<g class="label"><text x="75" y="250">Neutral</text><text x="245" y="250">Happy</text><text x="415" y="250">Sad</text><text x="75" y="405">Tired</text><text x="245" y="405">Thinking</text><text x="415" y="405">Surprised</text></g>
+</g>
+<g transform="translate(600 640)"><rect width="1150" height="480" rx="24" class="panel"/><text x="35" y="60" class="title">RIGGING &amp; CONSISTENCY RULES</text>
+<g class="label"><text x="45" y="125">01  One canonical head and hair silhouette; expressions alter only facial features.</text><text x="45" y="180">02  Navy hoodie, black inner shirt, dark jeans, black sneakers, black wristwatch.</text><text x="45" y="235">03  Shared body proportions, line weight, shading and palette across every pose.</text><text x="45" y="290">04  Pose changes are transforms of the same body parts, not separately generated characters.</text><text x="45" y="345">05  Scene art must reuse the PerootCharacter component; no unrelated character assets.</text><text x="45" y="400">06  Sheet is a design reference; production animation uses the reusable SVG rig component.</text></g></g>
+</svg>
