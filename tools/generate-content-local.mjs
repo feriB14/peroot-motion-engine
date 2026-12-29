@@ -19,7 +19,7 @@ const narration = [
   "Karena pada akhirnya, keberhasilan bukan hanya tentang berapa banyak target yang tercapai. Keberhasilan juga tentang apakah kita masih punya waktu untuk hidup."
 ];
 
-const wordCount = narration.join(" ").trim().split(/\\s+/).length;
+const wordCount = narration.join(" ").trim().split(/\s+/).length;
 if (narration.length !== 16 || wordCount < 260 || wordCount > 330) {
   throw new Error(`Naskah tidak lolos validasi: ${narration.length} segmen, ${wordCount} kata.`);
 }
@@ -35,7 +35,7 @@ const project = {
 };
 
 await fs.mkdir("projects", { recursive: true });
-await fs.writeFile("projects/active.json", JSON.stringify(project, null, 2) + "\\n");
+await fs.writeFile("projects/active.json", JSON.stringify(project, null, 2) + "\n");
 console.log("Naskah buatan PERoot berhasil disiapkan.");
 console.log("Segmen:", narration.length);
 console.log("Jumlah kata:", wordCount);

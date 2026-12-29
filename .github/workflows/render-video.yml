@@ -76,9 +76,7 @@ jobs:
       - name: Render complete video
         run: |
           mkdir -p out
-          npx remotion render src/index.ts \\
-            PERoot-JSON-Project \\
-            out/peroot-demo.mp4
+          npx remotion render src/index.ts PERoot-JSON-Project out/peroot-demo.mp4
 
       - name: Prepare titled video artifact
         run: node tools/name-rendered-video.mjs
