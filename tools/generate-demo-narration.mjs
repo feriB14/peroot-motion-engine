@@ -137,6 +137,30 @@ function makeWav(pcm, rate, channels) {
   return Buffer.concat([header, pcm]);
 }
 
+async function runEdgeTTS(sentence, output, voices) {
+  let lastError;
+  for (const voice of voices) {
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      try {
+        run("edge-tts", [
+          "--voice", voice,
+          "--rate=+0%",
+          "--pitch=+0Hz",
+          "--volume=+0%",
+          "--text", sentence,
+          "--write-media", output
+        ]);
+        return voice;
+      } catch (error) {
+        lastError = error;
+        console.warn(`Edge TTS ${voice}, percobaan ${attempt}/3 gagal.`);
+        await new Promise((resolve) => setTimeout(resolve, 1200 * attempt));
+      }
+    }
+  }
+  throw lastError || new Error("Semua suara Edge TTS gagal.");
+}
+
 async function localTTS() {
   const sentences = splitSentences(narration);
   const temp = await fs.mkdtemp(
@@ -148,20 +172,14 @@ async function localTTS() {
   const sampleRate = 22050;
   const channels = 1;
   const voice = process.env.EDGE_TTS_VOICE || "id-ID-ArdiNeural";
+  const voices = [...new Set([voice, "id-ID-GadisNeural", "id-ID-ArdiNeural"])];
 
   try {
     for (const [i, sentence] of sentences.entries()) {
       const mp3 = path.join(temp, `part-${i}.mp3`);
       const wav = path.join(temp, `part-${i}.wav`);
 
-      run("edge-tts", [
-        "--voice", voice,
-        "--rate=+0%",
-        "--pitch=+0Hz",
-        "--volume=+0%",
-        "--text", sentence,
-        "--write-media", mp3
-      ]);
+      const usedVoice = await runEdgeTTS(sentence, mp3, voices);
 
       run("ffmpeg", [
         "-nostdin", "-y", "-hide_banner", "-loglevel", "error",
@@ -194,7 +212,7 @@ async function localTTS() {
         cursor += pause;
       }
 
-      console.log(`Edge TTS: segmen ${i + 1}/${sentences.length}`);
+      console.log(`Edge TTS: segmen ${i + 1}/${sentences.length} (${usedVoice})`);
     }
 
     await fs.mkdir("public", { recursive: true });
