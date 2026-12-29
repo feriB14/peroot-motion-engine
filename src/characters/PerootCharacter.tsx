@@ -26,7 +26,7 @@ export function PerootCharacter({
   className,
 }: PerootCharacterProps) {
   const bob = pose === "standing" ? Math.sin(frame / 10) * 2.2 : 0;
-  const headTilt = pose === "thinking" as PerootPose ? -5 : 0;
+  const headTilt = expression === "thinking" ? -5 : 0;
   const face = {
     neutral: { eyes: "M142 174 Q151 169 160 174 M194 174 Q203 169 212 174", brow: "M141 160 L160 158 M194 158 L213 160", mouth: "M169 199 Q177 202 185 199" },
     happy: { eyes: "M142 174 Q151 164 160 174 M194 174 Q203 164 212 174", brow: "M141 160 Q151 156 160 160 M194 160 Q203 156 213 160", mouth: "M163 195 Q177 211 191 195" },
