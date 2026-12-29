@@ -1,5 +1,6 @@
 import { withWatermark } from "./engines/branding/Watermark";
 import { ProjectComposition } from "./ProjectComposition";
+import { CharacterSheetComposition } from "./characters/CharacterSheet";
 import React from "react";
 import { NARRATION_DURATION, narrationSegments } from "./narration-timing";
 import {
@@ -349,6 +350,7 @@ export const RemotionRoot = () => (
       height={1920}
     />
     <ProjectComposition />
+    <CharacterSheetComposition />
   </>
 );
 
