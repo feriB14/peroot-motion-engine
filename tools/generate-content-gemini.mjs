@@ -31,10 +31,10 @@ Jangan mengganti tema ini dengan tema lain.
 Kembangkan tema tersebut menjadi naskah video animasi 2D kartun.
 
 TARGET:
-- Durasi 90 sampai 120 detik.
+- Durasi 120 sampai 150 detik (minimal 2 menit).
 - Bahasa Indonesia alami dan komunikatif.
-- Sekitar 190 sampai 250 kata.
-- Bagi menjadi 12 sampai 16 segmen narasi.
+- Sekitar 260 sampai 330 kata.
+- Bagi menjadi 14 sampai 18 segmen narasi.
 - Setiap segmen 1 sampai 3 kalimat.
 - Pembukaan harus langsung menarik perhatian.
 - Cerita berkembang secara logis dan tidak berulang.
@@ -60,7 +60,7 @@ const response = await fetch(
         responseMimeType: "application/json",
         responseJsonSchema: schema,
         temperature: 0.85,
-        maxOutputTokens: 6000
+        maxOutputTokens: 7000
       }
     })
   }
@@ -92,8 +92,8 @@ if (
   typeof data.title !== "string" ||
   typeof data.theme !== "string" ||
   !Array.isArray(data.narration) ||
-  data.narration.length < 12 ||
-  data.narration.length > 16 ||
+  data.narration.length < 14 ||
+  data.narration.length > 18 ||
   data.narration.some(x => typeof x !== "string" || !x.trim())
 ) {
   throw new Error("Struktur naskah tidak sesuai ketentuan.");
@@ -104,8 +104,8 @@ const words = data.narration.join(" ")
   .split(/\s+/)
   .filter(Boolean).length;
 
-if (words < 170 || words > 280) {
-  throw new Error(`Jumlah kata ${words} di luar batas. Silakan jalankan ulang.`);
+if (words < 260 || words > 330) {
+  throw new Error(`Jumlah kata ${words} di luar target 260-330 kata. Silakan jalankan ulang.`);
 }
 
 const slug = data.title
@@ -130,7 +130,7 @@ fs.writeFileSync(
   JSON.stringify(project, null, 2) + "\n"
 );
 
-console.log("=== NASKAH BERHASIL DIBUAT ===");
+console.log("=== NASKAH VIDEO MINIMAL 2 MENIT BERHASIL DIBUAT ===");
 console.log("Tema:", theme);
 console.log("Judul:", project.title);
 console.log("Jumlah segmen:", project.narration.length);

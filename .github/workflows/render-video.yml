@@ -6,7 +6,15 @@ on:
       theme:
         description: 'Tema video yang ingin dibuat'
         required: true
+        default: 'Keresahan pekerjaan di tahun 2026'
         type: string
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/render-video.yml'
+      - 'tools/generate-demo-narration.mjs'
+      - 'tools/generate-content-gemini.mjs'
 
 permissions:
   contents: read
@@ -26,6 +34,14 @@ jobs:
           node-version: 22
           cache: npm
 
+      - name: Setup Python for Edge TTS fallback
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Edge TTS fallback
+        run: python -m pip install --disable-pip-version-check edge-tts
+
       - name: Install dependencies
         run: npm ci
 
@@ -34,7 +50,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.8-flash
-          CONTENT_THEME: ${{ inputs.theme }}
+          CONTENT_THEME: ${{ inputs.theme || 'Keresahan pekerjaan di tahun 2026' }}
         run: |
           node tools/generate-content-gemini.mjs
           node tools/sync-project.mjs
@@ -42,11 +58,19 @@ jobs:
       - name: Generate demo music
         run: node tools/generate-demo-audio.mjs
 
-      - name: Generate narration with ElevenLabs
+      - name: Generate narration (ElevenLabs primary, Edge TTS fallback)
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           ELEVENLABS_VOICE_ID: ${{ vars.ELEVENLABS_VOICE_ID }}
+          EDGE_TTS_VOICE: id-ID-ArdiNeural
         run: node tools/generate-demo-narration.mjs
+
+      - name: Validate narration audio and subtitle timing
+        run: |
+          test -s public/peroot-demo-narration.wav
+          test -s src/narration-timing.ts
+          ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 public/peroot-demo-narration.wav
+          node --input-type=module -e "import fs from 'node:fs'; const s=fs.readFileSync('src/narration-timing.ts','utf8'); if (!s.includes('narrationSegments') || !s.includes('NARRATION_DURATION')) process.exit(1);"
 
       - name: Prepare Remotion browser
         run: npx remotion browser ensure

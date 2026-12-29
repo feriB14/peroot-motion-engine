@@ -140,81 +140,74 @@ function makeWav(pcm, rate, channels) {
 async function localTTS() {
   const sentences = splitSentences(narration);
   const temp = await fs.mkdtemp(
-    path.join(os.tmpdir(), "peroot-tts-")
+    path.join(os.tmpdir(), "peroot-edge-")
   );
-
   const chunks = [];
   const segments = [];
-
   let cursor = 0;
-  let format;
+  const sampleRate = 22050;
+  const channels = 1;
+  const voice = process.env.EDGE_TTS_VOICE || "id-ID-ArdiNeural";
 
   try {
     for (const [i, sentence] of sentences.entries()) {
-      const file = path.join(temp, `part-${i}.wav`);
+      const mp3 = path.join(temp, `part-${i}.mp3`);
+      const wav = path.join(temp, `part-${i}.wav`);
 
-      run("espeak-ng", [
-        "-v", "id",
-        "-s", "145",
-        "-p", "43",
-        "-a", "165",
-        "-w", file,
-        sentence
+      run("edge-tts", [
+        "--voice", voice,
+        "--rate=+0%",
+        "--pitch=+0Hz",
+        "--volume=+0%",
+        "--text", sentence,
+        "--write-media", mp3
       ]);
 
-      const audio = readWav(await fs.readFile(file));
+      run("ffmpeg", [
+        "-nostdin", "-y", "-hide_banner", "-loglevel", "error",
+        "-i", mp3,
+        "-ac", String(channels),
+        "-ar", String(sampleRate),
+        "-c:a", "pcm_s16le",
+        wav
+      ]);
 
-      if (!format) {
-        format = {
-          rate: audio.rate,
-          channels: audio.channels
-        };
-      } else if (
-        format.rate !== audio.rate ||
-        format.channels !== audio.channels
-      ) {
-        throw new Error("Format audio antarbagian berbeda.");
+      const audio = readWav(await fs.readFile(wav));
+      if (audio.rate !== sampleRate || audio.channels !== channels) {
+        throw new Error("Format audio Edge TTS tidak sesuai.");
       }
 
-      const duration =
-        audio.data.length / (audio.rate * audio.channels * 2);
-
-      const start = cursor;
-      const end = start + duration;
-
+      const duration = audio.data.length / (sampleRate * channels * 2);
       segments.push({
         text: sentence,
-        start,
-        end
+        start: cursor,
+        end: cursor + duration
       });
-
       chunks.push(audio.data);
-      cursor = end;
+      cursor += duration;
 
       if (i < sentences.length - 1) {
-        const pause = 0.22;
-        const silence = Buffer.alloc(
-          Math.round(audio.rate * pause) * audio.channels * 2
-        );
-
-        chunks.push(silence);
+        const pause = 0.24;
+        chunks.push(Buffer.alloc(
+          Math.round(sampleRate * pause) * channels * 2
+        ));
         cursor += pause;
       }
+
+      console.log(`Edge TTS: segmen ${i + 1}/${sentences.length}`);
     }
 
     await fs.mkdir("public", { recursive: true });
     await fs.mkdir("src", { recursive: true });
 
     const pcm = Buffer.concat(chunks);
-
     await fs.writeFile(
       outputAudio,
-      makeWav(pcm, format.rate, format.channels)
+      makeWav(pcm, sampleRate, channels)
     );
-
     await writeTiming(segments, cursor);
 
-    console.log("TTS: eSpeak NG bahasa Indonesia.");
+    console.log(`TTS fallback: Edge TTS (${voice}).`);
     console.log(`Subtitle: ${segments.length} bagian.`);
     console.log(`Durasi: ${cursor.toFixed(2)} detik.`);
   } finally {
@@ -351,7 +344,7 @@ async function elevenLabsTTS() {
 try {
   await elevenLabsTTS();
 } catch (error) {
-  console.warn("[PERoot TTS] Beralih ke suara cadangan lokal.");
+  console.warn("[PERoot TTS] Beralih otomatis ke Edge TTS.");
   console.warn(error instanceof Error ? error.message : String(error));
   await localTTS();
 }
