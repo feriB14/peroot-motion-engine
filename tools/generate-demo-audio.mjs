@@ -1,52 +1,6 @@
 import fs from "node:fs";
-
-const rate = 22050;
-const seconds = 15;
-const count = rate * seconds;
-const data = Buffer.alloc(count * 4);
-
-const chords = [
-  [261.63, 329.63, 392.00],
-  [220.00, 261.63, 329.63],
-  [174.61, 220.00, 261.63],
-  [196.00, 246.94, 293.66],
-];
-
-for (let i = 0; i < count; i++) {
-  const t = i / rate;
-  const chord = chords[Math.floor(t / 3.75) % chords.length];
-  const fade = Math.min(1, t / 1.2, (seconds - t) / 1.5);
-  let sample = 0;
-
-  for (const frequency of chord) {
-    sample += Math.sin(2 * Math.PI * frequency * t);
-    sample += 0.22 * Math.sin(4 * Math.PI * frequency * t);
-  }
-
-  sample = sample / (chord.length * 1.22);
-  sample *= Math.max(0, fade) * 0.18;
-
-  const value = Math.max(-1, Math.min(1, sample));
-  const pcm = Math.round(value * 32767);
-
-  data.writeInt16LE(pcm, i * 4);
-  data.writeInt16LE(pcm, i * 4 + 2);
-}
-
-const header = Buffer.alloc(44);
-header.write("RIFF", 0);
-header.writeUInt32LE(36 + data.length, 4);
-header.write("WAVE", 8);
-header.write("fmt ", 12);
-header.writeUInt32LE(16, 16);
-header.writeUInt16LE(1, 20);
-header.writeUInt16LE(2, 22);
-header.writeUInt32LE(rate, 24);
-header.writeUInt32LE(rate * 4, 28);
-header.writeUInt16LE(4, 32);
-header.writeUInt16LE(16, 34);
-header.write("data", 36);
-header.writeUInt32LE(data.length, 40);
-
-fs.writeFileSync("public/peroot-demo-music.wav", Buffer.concat([header, data]));
-console.log("Musik demo berhasil dibuat.");
+const p=JSON.parse(fs.readFileSync("projects/active.json","utf8")),rate=22050,seconds=p.durationSeconds||45,count=rate*seconds,data=Buffer.alloc(count*4);
+const chords={melancholic:[174.61,207.65,261.63],hopeful:[220,261.63,329.63],satirical:[196,246.94,293.66],reflective:[196,233.08,293.66]},notes=chords[p.theme]||chords.reflective;
+for(let i=0;i<count;i++){const t=i/rate,fade=Math.min(1,t/2,(seconds-t)/2),pulse=.82+.18*Math.sin(2*Math.PI*.12*t);let v=0;notes.forEach((f,j)=>v+=Math.sin(2*Math.PI*f*t+j*.4)*(j===0?.55:.32));v=v/1.19*Math.max(0,fade)*pulse*.14;const n=Math.round(Math.max(-1,Math.min(1,v))*32767);data.writeInt16LE(n,i*4);data.writeInt16LE(n,i*4+2);}
+for(let s=1;s<p.scenes.length;s++){const start=Math.floor(seconds*s/p.scenes.length*rate);for(let n=0;n<rate*.22&&start+n<count;n++){const t=n/rate,tone=Math.sin(2*Math.PI*(660-180*t)*t)*Math.exp(-t*15)*.045,off=(start+n)*4;for(let c=0;c<2;c++){const old=data.readInt16LE(off+c*2)/32767;data.writeInt16LE(Math.round(Math.max(-1,Math.min(1,old+tone))*32767),off+c*2);}}}
+const h=Buffer.alloc(44);h.write("RIFF",0);h.writeUInt32LE(36+data.length,4);h.write("WAVE",8);h.write("fmt ",12);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(2,22);h.writeUInt32LE(rate,24);h.writeUInt32LE(rate*4,28);h.writeUInt16LE(4,32);h.writeUInt16LE(16,34);h.write("data",36);h.writeUInt32LE(data.length,40);fs.writeFileSync("public/peroot-story-audio.wav",Buffer.concat([h,data]));console.log("Audio original berhasil dibuat.");
