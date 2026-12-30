@@ -1,4 +1,4 @@
-import {CaptionStoryComposition} from "./CaptionStoryComposition";
+import {VideoCanvasComposition} from "./VideoCanvasComposition";
 import {CharacterSheetComposition} from "./characters/CharacterSheet";
-export const RemotionRoot=()=> <><CaptionStoryComposition/><CharacterSheetComposition/></>;
+export const RemotionRoot=()=> <><VideoCanvasComposition/><CharacterSheetComposition/></>;
 export default RemotionRoot;
