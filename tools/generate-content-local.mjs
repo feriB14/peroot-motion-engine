@@ -4,7 +4,7 @@ if(!title||!raw) throw new Error("Judul dan Caption wajib diisi.");
 const paragraphs=raw.split(/\r?\n\s*\r?\n/g).map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean);
 let captions=paragraphs;
 if(captions.length===1){const sentences=captions[0].match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[captions[0]];captions=[];let group="";for(const sentence of sentences){const next=[group,sentence.trim()].filter(Boolean).join(" ");if(group&&next.length>115){captions.push(group);group=sentence.trim();}else group=next;}if(group)captions.push(group);}
-if(captions.length>12||captions.some(x=>x.length>150))throw new Error("Maksimal 12 scene dan 240 karakter per caption. Pisahkan paragraf yang panjang.");
+if(captions.length>12||captions.some(x=>x.length>150))throw new Error("Maksimal 12 scene dan 150 karakter per caption. Pisahkan paragraf yang panjang.");
 const all=(title+" "+captions.join(" ")).toLowerCase();
 const mood=/sedih|kehilangan|rindu|lelah|gagal|sendiri|cemas|takut|resah|kecewa/.test(all)?"melancholic":/semangat|berani|bangkit|harapan|mimpi|berhasil|berubah|optimis/.test(all)?"hopeful":/marah|kritik|sindir|kesal|muak|ketidakadilan/.test(all)?"satirical":"reflective";
 const bg=/kantor|kerja|rapat|bos|komputer|meja/.test(all)?"office":/rumah|keluarga|kamar|dapur/.test(all)?"interior":/jalan|kota|halte|hujan|taman|perjalanan/.test(all)?"exterior":"symbolic";
