@@ -1,22 +1,50 @@
-// File otomatis dari projects/active.json. Jangan edit manual.
+// Generated from projects/active.json. Do not edit manually.
 export const activeProject = {
-  "id": "work-anxiety-2026",
-  "title": "Keresahan Pekerjaan Tahun 2026",
+  "id": "peroot-caption-story",
+  "title": "Contoh proyek caption-driven",
+  "theme": "reflective",
+  "background": "symbolic",
   "format": "portrait",
-  "visualStyle": "2d-cartoon",
+  "visualStyle": "minimal-2d-cartoon",
   "fps": 30,
-  "narration": [
-    "Selamat datang di dunia kerja tahun 2026.",
-    "Tahun ketika perusahaan ingin karyawan bekerja seperti robot, tetapi tetap dibayar seperti magang.",
-    "Setiap pagi kita mengejar target. Siang menghadiri rapat. Sore mendapat tugas tambahan.",
-    "Besoknya target baru. Karena ternyata pekerjaan kemarin belum cukup untuk membuat kita bahagia.",
-    "Harga kebutuhan naik, biaya hidup naik, tuntutan juga naik. Yang tidak naik cuma gaji.",
-    "Sekarang ada kecerdasan buatan yang katanya akan membantu pekerjaan manusia.",
-    "Tenang saja. Kita tidak perlu takut digantikan AI. Sebab sebelum AI datang, kita sudah lebih dulu kelelahan.",
-    "Tapi besok tetap masuk kerja. Karena cicilan tidak menerima alasan burnout.",
-    "Selamat bekerja. Semoga tahun depan bukan cuma target perusahaan yang tercapai, tetapi juga target hidup kita."
-  ],
-  "theme": "Keresahan Pekerjaan Tahun 2026"
+  "durationSeconds": 45,
+  "scenes": [
+    {
+      "id": "scene-1",
+      "caption": "Setiap perjalanan dimulai dari satu langkah kecil.",
+      "expression": "thinking",
+      "pose": "standing",
+      "background": "symbolic",
+      "palette": [
+        "#303B4B",
+        "#78818A",
+        "#D6B99A"
+      ]
+    },
+    {
+      "id": "scene-2",
+      "caption": "Kita belajar melewati hari, tanpa kehilangan harapan.",
+      "expression": "hopeful",
+      "pose": "walking",
+      "background": "symbolic",
+      "palette": [
+        "#304D4B",
+        "#9B9B72",
+        "#F2C98B"
+      ]
+    },
+    {
+      "id": "scene-3",
+      "caption": "Karena perubahan besar tumbuh dari keberanian sederhana.",
+      "expression": "happy",
+      "pose": "waving",
+      "background": "symbolic",
+      "palette": [
+        "#304D4B",
+        "#9B9B72",
+        "#F2C98B"
+      ]
+    }
+  ]
 } as const;
-
 export type ActiveProject = typeof activeProject;
