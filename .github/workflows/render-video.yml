@@ -50,6 +50,7 @@ jobs:
           CAPTION_X: ${{ inputs.caption_x }}
           CAPTION_Y: ${{ inputs.caption_y }}
         run: |
+          [[ "${VIDEO_ASSET_PATH}" =~ ^public/assets/input/upload-[a-zA-Z0-9-]+\.mp4$ ]]
           test -f "${VIDEO_ASSET_PATH}"
           ffprobe -v error -show_entries format=duration -of csv=p=0 "${VIDEO_ASSET_PATH}"
           node tools/generate-video-input.mjs
