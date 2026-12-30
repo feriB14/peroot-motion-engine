@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 const title=(process.env.VIDEO_TITLE||"").trim(), raw=(process.env.VIDEO_CAPTION||"").trim();
 if(!title||!raw) throw new Error("Judul dan Caption wajib diisi.");
-const paragraphs=raw.split(/\\n\\s*\\n/g).map(x=>x.replace(/\\s+/g," ").trim()).filter(Boolean);
+const paragraphs=raw.split(/\\r?\\n\\s*\\r?\\n/g).map(x=>x.replace(/\\s+/g," ").trim()).filter(Boolean);
 let captions=paragraphs;
 if(captions.length===1){const sentences=captions[0].match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[captions[0]];captions=[];let group="";for(const sentence of sentences){const next=[group,sentence.trim()].filter(Boolean).join(" ");if(group&&next.length>115){captions.push(group);group=sentence.trim();}else group=next;}if(group)captions.push(group);}
 if(captions.length>12||captions.some(x=>x.length>240))throw new Error("Maksimal 12 scene dan 240 karakter per caption. Pisahkan paragraf yang panjang.");
