@@ -1,20 +1,6 @@
 import fs from "node:fs/promises";
-
-const input = "projects/active.json";
-const output = "src/generated/active-project.ts";
-
-const project = JSON.parse(await fs.readFile(input, "utf8"));
-
-if (!project.id || !project.title || !Array.isArray(project.narration) || !project.narration.length) {
-  throw new Error("Struktur projects/active.json belum valid.");
-}
-
-const content = `// File otomatis dari projects/active.json. Jangan edit manual.
-export const activeProject = ${JSON.stringify(project, null, 2)} as const;
-
-export type ActiveProject = typeof activeProject;
-`;
-
-await fs.writeFile(output, content);
-console.log("Proyek tersinkron:", project.id);
-console.log("Bagian narasi:", project.narration.length);
+const p=JSON.parse(await fs.readFile("projects/active.json","utf8"));
+if(!p.id||!p.title||!Array.isArray(p.scenes)||!p.scenes.length||p.scenes.some(s=>!s.caption||!s.pose||!s.expression))throw new Error("Struktur proyek caption tidak valid.");
+const out=`// Generated from projects/active.json. Do not edit.\\nexport const activeProject = ${JSON.stringify(p,null,2)} as const;\\nexport type ActiveProject = typeof activeProject;\\n`;
+await fs.mkdir("src/generated",{recursive:true});await fs.writeFile("src/generated/active-project.ts",out);
+console.log(`Sinkronisasi berhasil: ${p.scenes.length} scene.`);
